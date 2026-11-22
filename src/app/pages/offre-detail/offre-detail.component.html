@@ -1,0 +1,153 @@
+<div class="container page">
+  <a mat-button routerLink="/offres" class="back">
+    <mat-icon>arrow_back</mat-icon> Retour aux offres
+  </a>
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Chargement de l'offre…" />
+  } @else if (introuvable()) {
+    <app-page-state
+      type="empty"
+      icone="work_off"
+      titre="Offre introuvable"
+      message="Cette offre n'existe pas ou a été supprimée."
+    >
+      <a mat-flat-button routerLink="/offres">Voir toutes les offres</a>
+    </app-page-state>
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="recharger()" />
+  } @else if (offre(); as o) {
+    <div class="layout">
+      <article class="main">
+        <header class="head surface">
+          <div class="head-top">
+            <app-entreprise-logo [entreprise]="o.entreprise" [taille]="72" />
+            <div class="head-text">
+              <p class="company">{{ o.entreprise?.nom }} · {{ o.entreprise?.secteur }}</p>
+              <h1>{{ o.titre }}</h1>
+            </div>
+          </div>
+          <div class="pills">
+            <span [class]="'pill ' + classeType()">{{ o.type }}</span>
+            <span class="pill"><mat-icon>location_on</mat-icon>{{ o.ville }}</span>
+            <span class="pill"><mat-icon>schedule</mat-icon>{{ o.duree }} mois</span>
+            @if (o.teletravail) {
+              <span class="pill"><mat-icon>home_work</mat-icon>Télétravail partiel</span>
+            }
+            @if (o.remuneration) {
+              <span class="pill"><mat-icon>payments</mat-icon>{{ o.remuneration | number: '1.0-0' : 'fr-FR' }} MAD / mois</span>
+            }
+          </div>
+        </header>
+
+        <section class="block surface">
+          <h2>Description du poste</h2>
+          <p class="description">{{ o.description }}</p>
+        </section>
+
+        <section class="block surface">
+          <h2>Compétences recherchées</h2>
+          <div class="skills">
+            @for (c of o.competences; track c) {
+              <span class="skill">{{ c }}</span>
+            }
+          </div>
+        </section>
+
+        @if (o.entreprise; as e) {
+          <section class="block surface company-block">
+            <h2>À propos de l'entreprise</h2>
+            <div class="company-row">
+              <app-entreprise-logo [entreprise]="e" [taille]="52" />
+              <div>
+                <strong>{{ e.nom }}</strong>
+                <p class="muted">{{ e.secteur }} · {{ e.ville }}@if (e.taille) { · {{ e.taille }}}</p>
+              </div>
+            </div>
+            @if (e.description) {
+              <p class="description">{{ e.description }}</p>
+            }
+            @if (e.siteWeb) {
+              <a [href]="e.siteWeb" target="_blank" rel="noopener" class="site">
+                <mat-icon>language</mat-icon> {{ e.siteWeb }}
+              </a>
+            }
+          </section>
+        }
+      </article>
+
+      <aside class="side">
+        <div class="apply surface">
+          <div class="deadline" [class.expired]="expiree()" [class.urgent]="urgente()">
+            <mat-icon>{{ expiree() ? 'event_busy' : 'hourglass_bottom' }}</mat-icon>
+            <div>
+              <strong>{{ o.dateLimite | joursRestants }}</strong>
+              <span>Date limite : {{ o.dateLimite | date: 'fullDate' }}</span>
+            </div>
+          </div>
+
+          <dl>
+            <div><dt>Publiée le</dt><dd>{{ o.datePublication | date: 'longDate' }}</dd></div>
+            <div><dt>Type</dt><dd>{{ o.type }}</dd></div>
+            <div><dt>Durée</dt><dd>{{ o.duree }} mois</dd></div>
+            <div><dt>Lieu</dt><dd>{{ o.ville }}</dd></div>
+          </dl>
+
+          @if (auth.isAdmin()) {
+            <a mat-flat-button class="full" [routerLink]="['/admin/offres', o.id, 'modifier']">
+              <mat-icon>edit</mat-icon> Modifier l'offre
+            </a>
+          } @else if (!auth.isAuthenticated()) {
+            <a
+              mat-flat-button
+              class="full"
+              routerLink="/login"
+              [queryParams]="{ returnUrl: '/offres/' + o.id + '/postuler' }"
+              [disabled]="expiree()"
+            >
+              <mat-icon>send</mat-icon> Postuler
+            </a>
+            <p class="hint">Vous devez être connecté(e) en tant qu'étudiant pour postuler.</p>
+          } @else if (candidature(); as c) {
+            <div class="already">
+              <p><mat-icon>task_alt</mat-icon> Vous avez postulé le {{ c.dateCandidature | date: 'longDate' }}</p>
+              <app-etat-badge [etat]="c.etat" />
+            </div>
+            <a mat-stroked-button class="full" routerLink="/mes-candidatures">Suivre mes candidatures</a>
+          } @else if (expiree()) {
+            <button mat-flat-button class="full" disabled>
+              <mat-icon>block</mat-icon> Candidatures closes
+            </button>
+          } @else {
+            <a mat-flat-button class="full" [routerLink]="['/offres', o.id, 'postuler']">
+              <mat-icon>send</mat-icon> Postuler
+            </a>
+          }
+
+          @if (auth.isEtudiant()) {
+            <button mat-stroked-button class="full fav" [class.active]="estFavori()" (click)="basculerFavori()">
+              <mat-icon [class.filled]="estFavori()">favorite</mat-icon>
+              {{ estFavori() ? 'Dans mes favoris' : 'Ajouter aux favoris' }}
+            </button>
+          }
+        </div>
+      </aside>
+    </div>
+
+    @if (similaires().length > 0) {
+      <section class="similar">
+        <h2>Offres similaires</h2>
+        <div class="grid-cards">
+          @for (s of similaires(); track s.id) {
+            <app-offre-card
+              [offre]="s"
+              [afficherFavori]="auth.isEtudiant()"
+              [favori]="favoris.favoris().includes(s.id)"
+              (favoriToggle)="basculerFavoriSimilaire($event)"
+            />
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

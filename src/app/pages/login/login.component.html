@@ -1,0 +1,90 @@
+<div class="wrap">
+  <section class="aside" aria-hidden="true">
+    <div class="aside-inner">
+      <img src="favicon.svg" alt="" width="52" height="52" />
+      <h2>Votre stage commence ici.</h2>
+      <p>Postulez aux offres des entreprises partenaires et suivez chaque étape de vos candidatures.</p>
+      <ul>
+        <li><mat-icon>check_circle</mat-icon> Offres mises à jour en continu</li>
+        <li><mat-icon>check_circle</mat-icon> Candidature en ligne en quelques minutes</li>
+        <li><mat-icon>check_circle</mat-icon> Suivi en temps réel : envoyée, entretien, acceptée</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card surface">
+      <h1>Connexion</h1>
+      <p class="muted">Accédez à votre espace étudiant ou administrateur.</p>
+
+      @if (erreur()) {
+        <div class="alert" role="alert">
+          <mat-icon>error</mat-icon>
+          <span>{{ erreur() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="connexion()" novalidate>
+        <mat-form-field>
+          <mat-label>Adresse e-mail</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput type="email" formControlName="email" autocomplete="username" placeholder="prenom@esin.ma" />
+          @if (form.controls.email.hasError('required')) {
+            <mat-error>L'adresse e-mail est obligatoire.</mat-error>
+          } @else if (form.controls.email.hasError('email')) {
+            <mat-error>Format d'adresse e-mail invalide.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            [type]="afficherMotDePasse() ? 'text' : 'password'"
+            formControlName="motDePasse"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="afficherMotDePasse.set(!afficherMotDePasse())"
+            [attr.aria-label]="afficherMotDePasse() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+          >
+            <mat-icon>{{ afficherMotDePasse() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.controls.motDePasse.hasError('required')) {
+            <mat-error>Le mot de passe est obligatoire.</mat-error>
+          } @else if (form.controls.motDePasse.hasError('minlength')) {
+            <mat-error>Au moins 4 caractères.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="submit" [disabled]="enCours()">
+          @if (enCours()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Se connecter
+          }
+        </button>
+      </form>
+
+      <div class="demo">
+        <p class="demo-title"><mat-icon>science</mat-icon> Comptes de démonstration</p>
+        @for (c of comptesDemo; track c.email) {
+          <button type="button" class="demo-account" (click)="remplir(c)">
+            <mat-icon>{{ c.icone }}</mat-icon>
+            <span>
+              <strong>{{ c.libelle }}</strong>
+              <small>{{ c.email }} · {{ c.motDePasse }}</small>
+            </span>
+            <mat-icon class="arrow">north_west</mat-icon>
+          </button>
+        }
+      </div>
+
+      <a routerLink="/offres" class="continue">Continuer sans compte →</a>
+    </div>
+  </section>
+</div>

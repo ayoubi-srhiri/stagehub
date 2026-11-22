@@ -1,0 +1,137 @@
+<section class="banner">
+  <div class="container">
+    <h1>Offres de stage</h1>
+    <p>PFE, stages d'été et alternances proposés par les entreprises partenaires de l'école.</p>
+  </div>
+</section>
+
+<div class="container page">
+  <form class="filters surface" [formGroup]="filtres" (submit)="$event.preventDefault()" role="search">
+    <mat-form-field class="search" subscriptSizing="dynamic">
+      <mat-label>Rechercher une offre</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        formControlName="recherche"
+        placeholder="Titre, entreprise, compétence…"
+        autocomplete="off"
+      />
+      @if (filtres.controls.recherche.value) {
+        <button
+          matSuffix
+          mat-icon-button
+          type="button"
+          aria-label="Effacer la recherche"
+          (click)="filtres.controls.recherche.setValue('')"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Ville</mat-label>
+      <mat-icon matPrefix>location_on</mat-icon>
+      <mat-select formControlName="ville">
+        <mat-option value="">Toutes les villes</mat-option>
+        @for (v of villes(); track v) {
+          <mat-option [value]="v">{{ v }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Trier par</mat-label>
+      <mat-icon matPrefix>sort</mat-icon>
+      <mat-select formControlName="tri">
+        <mat-option value="recent">Plus récentes d'abord</mat-option>
+        <mat-option value="ancien">Plus anciennes d'abord</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="row2">
+      <mat-button-toggle-group formControlName="type" aria-label="Type de stage" hideSingleSelectionIndicator>
+        <mat-button-toggle value="">Tous</mat-button-toggle>
+        @for (t of types; track t) {
+          <mat-button-toggle [value]="t">{{ t }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+
+      <mat-slide-toggle formControlName="masquerExpirees">Masquer les offres expirées</mat-slide-toggle>
+    </div>
+  </form>
+
+  <div class="summary" id="resultats">
+    @if (!loading() && !erreur()) {
+      <p>
+        <strong>{{ filtrees().length }}</strong>
+        {{ filtrees().length > 1 ? 'offres trouvées' : 'offre trouvée' }}
+        @if (offres().length !== filtrees().length) {
+          <span class="muted">sur {{ offres().length }}</span>
+        }
+      </p>
+    }
+    @if (nbFiltresActifs() > 0) {
+      <button mat-button type="button" (click)="reinitialiser()">
+        <mat-icon>filter_alt_off</mat-icon>
+        Réinitialiser les filtres ({{ nbFiltresActifs() }})
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="grid-cards" aria-busy="true" aria-label="Chargement des offres">
+      @for (s of squelettes; track s) {
+        <div class="skeleton-card surface">
+          <div class="row">
+            <div class="skeleton logo"></div>
+            <div class="col">
+              <div class="skeleton line w60"></div>
+              <div class="skeleton line w40"></div>
+            </div>
+          </div>
+          <div class="skeleton line w90 big"></div>
+          <div class="skeleton line w70"></div>
+          <div class="skeleton line w50"></div>
+        </div>
+      }
+    </div>
+  } @else if (erreur()) {
+    <app-page-state
+      type="error"
+      titre="Impossible de charger les offres"
+      [message]="erreur()!"
+      (retry)="charger()"
+    />
+  } @else if (filtrees().length === 0) {
+    <app-page-state
+      type="empty"
+      titre="Aucune offre ne correspond à votre recherche"
+      message="Essayez d'autres mots-clés ou élargissez vos filtres."
+    >
+      <button mat-stroked-button type="button" (click)="reinitialiser()">Réinitialiser les filtres</button>
+    </app-page-state>
+  } @else {
+    <div class="grid-cards">
+      @for (offre of pageCourante(); track offre.id) {
+        <app-offre-card
+          [offre]="offre"
+          [afficherFavori]="auth.isEtudiant()"
+          [favori]="favoris.favoris().includes(offre.id)"
+          [etatCandidature]="mesCandidatures().get(offre.id)"
+          (favoriToggle)="basculerFavori($event)"
+        />
+      }
+    </div>
+
+    <mat-paginator
+      class="paginator"
+      [length]="filtrees().length"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[6, 9, 12, 24]"
+      (page)="changerPage($event)"
+      aria-label="Pagination des offres"
+    />
+  }
+</div>

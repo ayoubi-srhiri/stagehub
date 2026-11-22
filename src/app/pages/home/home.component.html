@@ -1,0 +1,155 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow"><mat-icon>auto_awesome</mat-icon> Plateforme des stages de l'ESIN</span>
+      <h1>Trouvez le stage qui lance <span>votre carrière</span></h1>
+      <p>
+        Consultez les offres des entreprises partenaires, postulez en quelques clics et suivez
+        l'avancement de vos candidatures en temps réel.
+      </p>
+
+      <form class="hero-search" (ngSubmit)="rechercher()" role="search">
+        <mat-icon>search</mat-icon>
+        <input
+          [formControl]="recherche"
+          type="search"
+          placeholder="Ex. Angular, Data, Casablanca…"
+          aria-label="Rechercher une offre"
+        />
+        <button mat-flat-button type="submit">Rechercher</button>
+      </form>
+
+      <div class="quick">
+        <span>Populaire :</span>
+        <a routerLink="/offres" [queryParams]="{ q: 'Angular' }">Angular</a>
+        <a routerLink="/offres" [queryParams]="{ q: 'Python' }">Python</a>
+        <a routerLink="/offres" [queryParams]="{ q: 'DevOps' }">DevOps</a>
+        <a routerLink="/offres" [queryParams]="{ q: 'Sécurité' }">Sécurité</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="float-card c1">
+        <mat-icon>check_circle</mat-icon>
+        <div><strong>Candidature acceptée</strong><span>Développeur Angular · TechNova</span></div>
+      </div>
+      <div class="float-card c2">
+        <mat-icon>event_available</mat-icon>
+        <div><strong>Entretien planifié</strong><span>Ingénieur DevOps · CloudAtlas</span></div>
+      </div>
+      <div class="float-card c3">
+        <mat-icon>favorite</mat-icon>
+        <div><strong>3 offres en favoris</strong><span>Retrouvez-les à tout moment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="stats surface" aria-label="Chiffres clés">
+    <div><strong>{{ loading() ? '–' : offresActives().length }}</strong><span>offres ouvertes</span></div>
+    <div><strong>{{ loading() ? '–' : entreprises().length }}</strong><span>entreprises partenaires</span></div>
+    <div><strong>{{ loading() ? '–' : nbVilles() }}</strong><span>villes</span></div>
+    <div><strong>3</strong><span>types de stage</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Explorer par type de stage</h2>
+    </div>
+    <div class="categories">
+      @for (c of categories; track c.type) {
+        <a class="categorie surface" routerLink="/offres" [queryParams]="{ type: c.type }">
+          <div class="cat-icon" [class]="'cat-icon cat-' + $index"><mat-icon>{{ c.icone }}</mat-icon></div>
+          <div class="cat-text">
+            <strong>{{ c.titre }}</strong>
+            <span>{{ c.description }}</span>
+          </div>
+          <span class="cat-count">{{ loading() ? '…' : parType()[c.type] }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Dernières offres publiées</h2>
+        <p class="muted">Les opportunités les plus récentes, encore ouvertes aux candidatures.</p>
+      </div>
+      <a mat-stroked-button routerLink="/offres">
+        Voir toutes les offres <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    @if (loading()) {
+      <app-page-state type="loading" titre="Chargement des offres…" />
+    } @else if (erreur()) {
+      <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+    } @else {
+      <div class="grid-cards">
+        @for (offre of dernieres(); track offre.id) {
+          <app-offre-card
+            [offre]="offre"
+            [afficherFavori]="auth.isEtudiant()"
+            [favori]="favoris.favoris().includes(offre.id)"
+            (favoriToggle)="basculerFavori($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Comment ça marche ?</h2></div>
+    <ol class="steps">
+      <li class="surface">
+        <span class="num">1</span>
+        <mat-icon>travel_explore</mat-icon>
+        <strong>Explorez les offres</strong>
+        <p>Recherchez par mot-clé, filtrez par ville ou par type et ajoutez vos coups de cœur en favoris.</p>
+      </li>
+      <li class="surface">
+        <span class="num">2</span>
+        <mat-icon>edit_note</mat-icon>
+        <strong>Postulez en ligne</strong>
+        <p>Rédigez votre lettre de motivation directement sur la plateforme, en quelques minutes.</p>
+      </li>
+      <li class="surface">
+        <span class="num">3</span>
+        <mat-icon>track_changes</mat-icon>
+        <strong>Suivez vos candidatures</strong>
+        <p>Envoyée, entretien, acceptée ou refusée : visualisez l'état de chaque candidature.</p>
+      </li>
+    </ol>
+  </section>
+
+  @if (entreprises().length > 0) {
+    <section class="section partners">
+      <p class="muted">Ils recrutent nos étudiants</p>
+      <div class="logos">
+        @for (e of entreprises(); track e.id) {
+          <div class="partner">
+            <app-entreprise-logo [entreprise]="e" [taille]="40" />
+            <div>
+              <strong>{{ e.nom }}</strong>
+              <span>{{ e.secteur }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (!auth.isAuthenticated()) {
+    <section class="cta">
+      <div>
+        <h2>Prêt(e) à postuler ?</h2>
+        <p>Connectez-vous avec votre compte étudiant pour candidater et suivre vos démarches.</p>
+      </div>
+      <a mat-flat-button routerLink="/login" class="cta-btn">
+        <mat-icon>login</mat-icon> Se connecter
+      </a>
+    </section>
+  }
+</div>
