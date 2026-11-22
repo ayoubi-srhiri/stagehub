@@ -3,10 +3,14 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "concurrently -k -n API,WEB -c blue,green \"npm:api\" \"npm:web\"",
+    "api": "json-server --watch db.json --port 3000",
+    "web": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "reset-db": "node -e \"require('fs').copyFileSync('db.seed.json','db.json');console.log('db.json restauré')\""
   },
   "prettier": {
     "printWidth": 100,
