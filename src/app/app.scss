@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.progress {
+  position: sticky;
+  top: 68px;
+  z-index: 99;
+  height: 3px;
+  margin-bottom: -3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--sh-primary);
+  color: #fff;
+
+  &:focus {
+    left: 8px;
+  }
+}

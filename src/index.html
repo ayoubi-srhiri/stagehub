@@ -1,11 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Stagehub</title>
+  <title>StageHub — Offres de stage et candidatures</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="description" content="StageHub : consultez les offres de stage, postulez et suivez vos candidatures.">
+  <meta name="theme-color" content="#1d5fd6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Applique le thème mémorisé avant le premier rendu (évite un flash blanc en mode sombre).
+    (function () {
+      try {
+        var t = localStorage.getItem('stagehub.theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

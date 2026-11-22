@@ -1,1 +1,313 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+/* =========================================================================
+   StageHub — thème global
+   Angular Material 3 + mode sombre via `color-scheme` (light-dark()).
+   ========================================================================= */
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$violet-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: "'Inter Variable', 'Segoe UI', Roboto, sans-serif",
+        brand-family: "'Inter Variable', 'Segoe UI', Roboto, sans-serif",
+        bold-weight: 700,
+        medium-weight: 600,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+
+  /* ---- Tokens de l'application ---- */
+  --sh-bg: light-dark(#f5f7fb, #0d1117);
+  --sh-surface: light-dark(#ffffff, #161b22);
+  --sh-surface-2: light-dark(#f1f4f9, #1c222b);
+  --sh-border: light-dark(#e3e8ef, #2a313c);
+  --sh-text: light-dark(#0f172a, #e6edf3);
+  --sh-muted: light-dark(#5b6678, #9aa6b6);
+  --sh-primary: light-dark(#1d5fd6, #7cacf8);
+  --sh-primary-soft: light-dark(#e8f0fe, rgba(124, 172, 248, 0.14));
+  --sh-accent: light-dark(#7c3aed, #b69cff);
+  --sh-shadow: light-dark(0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4));
+  --sh-shadow-lg: light-dark(
+    0 12px 32px -12px rgba(15, 23, 42, 0.18),
+    0 12px 32px -12px rgba(0, 0, 0, 0.7)
+  );
+  --sh-radius: 16px;
+  --sh-radius-sm: 10px;
+  --sh-hero: linear-gradient(
+    135deg,
+    light-dark(#0b3d91, #0a2a63) 0%,
+    light-dark(#1d5fd6, #173f8f) 55%,
+    light-dark(#7c3aed, #4c2a99) 100%
+  );
+
+  /* ---- Couleurs des états de candidature (cahier des charges §4) ---- */
+  --etat-envoyee-bg: light-dark(#dbeafe, rgba(59, 130, 246, 0.18));
+  --etat-envoyee-fg: light-dark(#1d4ed8, #93c5fd);
+  --etat-entretien-bg: light-dark(#ffedd5, rgba(249, 115, 22, 0.18));
+  --etat-entretien-fg: light-dark(#c2410c, #fdba74);
+  --etat-acceptee-bg: light-dark(#dcfce7, rgba(34, 197, 94, 0.18));
+  --etat-acceptee-fg: light-dark(#15803d, #86efac);
+  --etat-refusee-bg: light-dark(#fee2e2, rgba(239, 68, 68, 0.18));
+  --etat-refusee-fg: light-dark(#b91c1c, #fca5a5);
+
+  /* ---- Types de stage ---- */
+  --type-pfe-bg: light-dark(#e0e7ff, rgba(99, 102, 241, 0.2));
+  --type-pfe-fg: light-dark(#4338ca, #a5b4fc);
+  --type-ete-bg: light-dark(#fef3c7, rgba(245, 158, 11, 0.18));
+  --type-ete-fg: light-dark(#b45309, #fcd34d);
+  --type-alternance-bg: light-dark(#ccfbf1, rgba(20, 184, 166, 0.18));
+  --type-alternance-fg: light-dark(#0f766e, #5eead4);
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 12px,
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 12px,
+      outlined-container-shape: 12px,
+      text-container-shape: 12px,
+      tonal-container-shape: 12px,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 20px,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      elevated-container-shape: 16px,
+      outlined-container-shape: 16px,
+    )
+  );
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sh-bg);
+  color: var(--sh-text);
+  font-family: var(--mat-sys-body-medium-font);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+a {
+  color: var(--sh-primary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+/* ---- Mise en page ---- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.surface {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius);
+  box-shadow: var(--sh-shadow);
+}
+
+.muted {
+  color: var(--sh-muted);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 400px) {
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Pastilles ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  background: var(--sh-surface-2);
+  color: var(--sh-muted);
+
+  .mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+}
+
+.pill-type-pfe {
+  background: var(--type-pfe-bg);
+  color: var(--type-pfe-fg);
+}
+.pill-type-ete {
+  background: var(--type-ete-bg);
+  color: var(--type-ete-fg);
+}
+.pill-type-alternance {
+  background: var(--type-alternance-bg);
+  color: var(--type-alternance-fg);
+}
+.pill-urgent {
+  background: var(--etat-entretien-bg);
+  color: var(--etat-entretien-fg);
+}
+.pill-expired {
+  background: var(--etat-refusee-bg);
+  color: var(--etat-refusee-fg);
+}
+.pill-ok {
+  background: var(--etat-acceptee-bg);
+  color: var(--etat-acceptee-fg);
+}
+
+.skill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--sh-border);
+  color: var(--sh-text);
+  background: var(--sh-surface);
+}
+
+/* ---- Snackbars ---- */
+.snack-success {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #15803d,
+      supporting-text-color: #ffffff,
+      button-color: #dcfce7,
+    )
+  );
+}
+.snack-error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #b91c1c,
+      supporting-text-color: #ffffff,
+      button-color: #fee2e2,
+    )
+  );
+}
+.snack-info {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #1e3a8a,
+      supporting-text-color: #ffffff,
+      button-color: #dbeafe,
+    )
+  );
+}
+
+/* ---- Squelettes de chargement ---- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--sh-surface-2);
+  border-radius: 8px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06)),
+      transparent
+    );
+    animation: shimmer 1.3s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Tableaux Material ---- */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--sh-radius);
+  border: 1px solid var(--sh-border);
+  background: var(--sh-surface);
+
+  table {
+    width: 100%;
+    background: transparent;
+  }
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+
+/* Accessibilité : focus visible */
+:focus-visible {
+  outline: 2px solid var(--sh-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

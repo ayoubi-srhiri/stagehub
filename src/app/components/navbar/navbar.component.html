@@ -1,0 +1,101 @@
+<header class="navbar">
+  <div class="container inner">
+    <a class="brand" routerLink="/" aria-label="StageHub — accueil">
+      <img src="favicon.svg" alt="" width="34" height="34" />
+      <span>Stage<strong>Hub</strong></span>
+      @if (auth.isAdmin()) {
+        <span class="role-tag">Admin</span>
+      }
+    </a>
+
+    <nav class="links" aria-label="Navigation principale">
+      @for (lien of liens(); track lien.route) {
+        <a
+          [routerLink]="lien.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: lien.exact ?? false }"
+        >
+          {{ lien.libelle }}
+          @if (lien.route === '/favoris' && favoris.count() > 0) {
+            <span class="count">{{ favoris.count() }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="right">
+      <button
+        mat-icon-button
+        (click)="theme.toggle()"
+        [matTooltip]="theme.dark() ? 'Mode clair' : 'Mode sombre'"
+        [attr.aria-label]="theme.dark() ? 'Activer le mode clair' : 'Activer le mode sombre'"
+      >
+        <mat-icon>{{ theme.dark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      @if (auth.currentUser(); as user) {
+        <button class="user" [matMenuTriggerFor]="userMenu" aria-label="Menu utilisateur">
+          <span class="avatar">{{ initiales() }}</span>
+          <span class="user-text">
+            <span class="user-name">{{ user.prenom }} {{ user.nom }}</span>
+            <span class="user-role">{{ user.role === 'ADMIN' ? 'Administrateur' : 'Étudiant' }}</span>
+          </span>
+          <mat-icon class="chevron">expand_more</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu" xPosition="before">
+          <div class="menu-head">
+            <strong>{{ user.prenom }} {{ user.nom }}</strong>
+            <span>{{ user.email }}</span>
+          </div>
+          <mat-divider />
+          @if (auth.isEtudiant()) {
+            <a mat-menu-item routerLink="/mes-candidatures">
+              <mat-icon>assignment</mat-icon>Mes candidatures
+            </a>
+            <a mat-menu-item routerLink="/favoris"><mat-icon>favorite</mat-icon>Mes favoris</a>
+          } @else {
+            <a mat-menu-item routerLink="/admin"><mat-icon>dashboard</mat-icon>Tableau de bord</a>
+          }
+          <mat-divider />
+          <button mat-menu-item (click)="deconnexion()">
+            <mat-icon>logout</mat-icon>Se déconnecter
+          </button>
+        </mat-menu>
+      } @else {
+        <a mat-flat-button routerLink="/login" class="login-btn">
+          <mat-icon>login</mat-icon>
+          Se connecter
+        </a>
+      }
+
+      <button
+        mat-icon-button
+        class="burger"
+        [matMenuTriggerFor]="mobileMenu"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+      <mat-menu #mobileMenu="matMenu" xPosition="before">
+        @for (lien of liens(); track lien.route) {
+          <a
+            mat-menu-item
+            [routerLink]="lien.route"
+            routerLinkActive="menu-active"
+            [routerLinkActiveOptions]="{ exact: lien.exact ?? false }"
+          >
+            <mat-icon>{{ lien.icone }}</mat-icon>
+            {{ lien.libelle }}
+            @if (lien.route === '/favoris' && favoris.count() > 0) {
+              ({{ favoris.count() }})
+            }
+          </a>
+        }
+        @if (!auth.isAuthenticated()) {
+          <mat-divider />
+          <a mat-menu-item routerLink="/login"><mat-icon>login</mat-icon>Se connecter</a>
+        }
+      </mat-menu>
+    </div>
+  </div>
+</header>

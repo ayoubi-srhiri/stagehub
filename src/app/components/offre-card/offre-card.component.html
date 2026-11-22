@@ -1,0 +1,65 @@
+<article class="card" [class.expired]="jours() < 0">
+  <div class="top">
+    <app-entreprise-logo [entreprise]="offre().entreprise" [taille]="48" />
+    <div class="company">
+      <span class="company-name">{{ offre().entreprise?.nom ?? 'Entreprise' }}</span>
+      <span class="sector">{{ offre().entreprise?.secteur }}</span>
+    </div>
+    @if (afficherFavori()) {
+      <button
+        mat-icon-button
+        class="fav"
+        [class.active]="favori()"
+        (click)="basculerFavori($event)"
+        [matTooltip]="favori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        [attr.aria-label]="favori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        [attr.aria-pressed]="favori()"
+      >
+        <mat-icon [class.filled]="favori()">favorite</mat-icon>
+      </button>
+    }
+  </div>
+
+  <a class="title" [routerLink]="['/offres', offre().id]">
+    {{ offre().titre }}
+    @if (estNouvelle() && jours() >= 0) {
+      <span class="new">Nouveau</span>
+    }
+  </a>
+
+  <div class="meta">
+    <span [class]="'pill ' + classeType()">{{ offre().type }}</span>
+    <span class="pill"><mat-icon>location_on</mat-icon>{{ offre().ville }}</span>
+    <span class="pill"><mat-icon>schedule</mat-icon>{{ offre().duree }} mois</span>
+    @if (offre().teletravail) {
+      <span class="pill"><mat-icon>home_work</mat-icon>Hybride</span>
+    }
+  </div>
+
+  <div class="skills">
+    @for (c of competencesVisibles(); track c) {
+      <span class="skill">{{ c }}</span>
+    }
+    @if (competencesRestantes() > 0) {
+      <span class="skill more">+{{ competencesRestantes() }}</span>
+    }
+  </div>
+
+  <div class="bottom">
+    <div class="dates">
+      <span class="published">Publiée le {{ offre().datePublication | date: 'd MMM y' }}</span>
+      <span [class]="classeEcheance()">
+        <mat-icon>{{ jours() < 0 ? 'event_busy' : 'hourglass_bottom' }}</mat-icon>
+        {{ offre().dateLimite | joursRestants }}
+      </span>
+    </div>
+    @if (etatCandidature(); as etat) {
+      <app-etat-badge [etat]="etat" />
+    } @else {
+      <a mat-stroked-button [routerLink]="['/offres', offre().id]" class="cta">
+        Voir l'offre
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+    }
+  </div>
+</article>
