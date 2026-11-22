@@ -1,0 +1,91 @@
+<div class="container page">
+  <app-page-header titre="Gestion des offres" sousTitre="Ajoutez, modifiez ou supprimez les offres de stage." icone="work">
+    <a mat-flat-button routerLink="/admin/offres/nouvelle"><mat-icon>add</mat-icon> Nouvelle offre</a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Chargement des offres…" />
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else {
+    <div class="toolbar">
+      <mat-form-field subscriptSizing="dynamic" class="search">
+        <mat-label>Filtrer les offres</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="recherche" placeholder="Titre, entreprise, ville…" />
+      </mat-form-field>
+      <span class="muted">{{ filtrees().length }} offre(s)</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="page()" matSort [matSortActive]="tri().active"
+        [matSortDirection]="tri().direction" (matSortChange)="changerTri($event)">
+        <ng-container matColumnDef="titre">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Offre</th>
+          <td mat-cell *matCellDef="let l">
+            <div class="offer-cell">
+              <app-entreprise-logo [entreprise]="l.offre.entreprise" [taille]="36" />
+              <div>
+                <a [routerLink]="['/offres', l.offre.id]" class="title">{{ l.offre.titre }}</a>
+                <span class="muted">{{ l.offre.entreprise?.nom }}</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+          <td mat-cell *matCellDef="let l"><span [class]="'pill ' + classeType(l.offre.type)">{{ l.offre.type }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="ville">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Ville</th>
+          <td mat-cell *matCellDef="let l">{{ l.offre.ville }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="datePublication">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Publiée le</th>
+          <td mat-cell *matCellDef="let l">{{ l.offre.datePublication | date: 'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="dateLimite">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Échéance</th>
+          <td mat-cell *matCellDef="let l">
+            <span class="pill" [class.pill-expired]="estExpiree(l.offre.dateLimite)" [class.pill-ok]="!estExpiree(l.offre.dateLimite)">
+              {{ l.offre.dateLimite | joursRestants }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="candidatures">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Candidatures</th>
+          <td mat-cell *matCellDef="let l" class="center"><span class="count">{{ l.nbCandidatures }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="right">Actions</th>
+          <td mat-cell *matCellDef="let l" class="right nowrap">
+            <a mat-icon-button [routerLink]="['/offres', l.offre.id]" matTooltip="Voir" aria-label="Voir l'offre">
+              <mat-icon>visibility</mat-icon>
+            </a>
+            <a mat-icon-button [routerLink]="['/admin/offres', l.offre.id, 'modifier']" matTooltip="Modifier" aria-label="Modifier l'offre">
+              <mat-icon>edit</mat-icon>
+            </a>
+            <button mat-icon-button class="delete" (click)="supprimer(l)" [disabled]="suppressionEnCours() === l.offre.id"
+              matTooltip="Supprimer" aria-label="Supprimer l'offre">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+        <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty" [attr.colspan]="colonnes.length">Aucune offre ne correspond au filtre.</td>
+        </tr>
+      </table>
+      <mat-paginator [length]="filtrees().length" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 20]" (page)="changerPage($event)" aria-label="Pagination des offres" />
+    </div>
+  }
+</div>

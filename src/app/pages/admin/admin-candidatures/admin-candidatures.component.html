@@ -1,0 +1,100 @@
+<div class="container page">
+  <app-page-header
+    titre="Candidatures"
+    sousTitre="Consultez toutes les candidatures et mettez à jour leur état."
+    icone="assignment_ind"
+  />
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Chargement des candidatures…" />
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else {
+    <div class="filters" role="group" aria-label="Filtrer par état">
+      <button type="button" class="chip" [class.active]="filtreEtat() === 'Toutes'" (click)="filtrer('Toutes')">
+        Toutes <span>{{ candidatures().length }}</span>
+      </button>
+      @for (e of etats; track e) {
+        <button type="button" class="chip" [class.active]="filtreEtat() === e" (click)="filtrer(e)">
+          {{ e }} <span>{{ compteurs()[e] }}</span>
+        </button>
+      }
+      <mat-form-field subscriptSizing="dynamic" class="search">
+        <mat-label>Rechercher</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="recherche" placeholder="Étudiant, offre, entreprise…" />
+      </mat-form-field>
+    </div>
+
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="page()">
+        <ng-container matColumnDef="etudiant">
+          <th mat-header-cell *matHeaderCellDef>Étudiant</th>
+          <td mat-cell *matCellDef="let c">
+            <div class="person">
+              <span class="avatar">{{ (c.user?.prenom ?? '?').charAt(0) }}{{ (c.user?.nom ?? '').charAt(0) }}</span>
+              <div>
+                <strong>{{ c.user?.prenom }} {{ c.user?.nom }}</strong>
+                <span class="muted">{{ c.user?.email }}</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="offre">
+          <th mat-header-cell *matHeaderCellDef>Offre</th>
+          <td mat-cell *matCellDef="let c">
+            @if (c.offre) {
+              <a [routerLink]="['/offres', c.offre.id]" class="title">{{ c.offre.titre }}</a>
+              <span class="muted small">{{ c.offre.entreprise?.nom }} · {{ c.offre.type }}</span>
+            } @else {
+              <span class="muted">Offre supprimée</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Reçue le</th>
+          <td mat-cell *matCellDef="let c" class="nowrap">{{ c.dateCandidature | date: 'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="etat">
+          <th mat-header-cell *matHeaderCellDef>État</th>
+          <td mat-cell *matCellDef="let c"><app-etat-badge [etat]="c.etat" /></td>
+        </ng-container>
+
+        <ng-container matColumnDef="changement">
+          <th mat-header-cell *matHeaderCellDef>Changer l'état</th>
+          <td mat-cell *matCellDef="let c">
+            <mat-form-field subscriptSizing="dynamic" class="etat-select">
+              <mat-select [value]="c.etat" (selectionChange)="changerEtat(c, $event.value)"
+                [disabled]="majEnCours() === c.id" [aria-label]="'Changer l\'état de la candidature ' + c.id">
+                @for (e of etats; track e) {
+                  <mat-option [value]="e">{{ e }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="right">Lettre</th>
+          <td mat-cell *matCellDef="let c" class="right">
+            <button mat-icon-button (click)="ouvrirLettre(c)" matTooltip="Lire la lettre de motivation"
+              aria-label="Lire la lettre de motivation">
+              <mat-icon>description</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+        <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty" [attr.colspan]="colonnes.length">Aucune candidature ne correspond aux filtres.</td>
+        </tr>
+      </table>
+      <mat-paginator [length]="filtrees().length" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 20]" (page)="changerPage($event)" aria-label="Pagination des candidatures" />
+    </div>
+  }
+</div>

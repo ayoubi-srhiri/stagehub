@@ -1,0 +1,119 @@
+<div class="container page">
+  <app-page-header
+    titre="Tableau de bord"
+    [sousTitre]="'Bonjour ' + (auth.currentUser()?.prenom ?? '') + ', voici l’activité de la plateforme.'"
+    icone="dashboard"
+  >
+    <a mat-stroked-button routerLink="/admin/candidatures"><mat-icon>assignment_ind</mat-icon> Candidatures</a>
+    <a mat-flat-button routerLink="/admin/offres/nouvelle"><mat-icon>add</mat-icon> Nouvelle offre</a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Calcul des indicateurs…" />
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else if (stats(); as s) {
+    <section class="kpis" aria-label="Indicateurs clés">
+      <app-stat-card libelle="Offres publiées" [valeur]="s.nbOffres" icone="work"
+        [detail]="s.nbOffresActives + ' ouvertes · ' + s.nbOffresExpirees + ' expirées'" />
+      <app-stat-card libelle="Candidatures" [valeur]="s.nbCandidatures" icone="assignment"
+        couleur="var(--etat-envoyee-fg)" fond="var(--etat-envoyee-bg)"
+        [detail]="s.candidaturesParEtat['Envoyée'] + ' en attente de traitement'" />
+      <app-stat-card libelle="Entretiens en cours" [valeur]="s.candidaturesParEtat['Entretien']" icone="event_available"
+        couleur="var(--etat-entretien-fg)" fond="var(--etat-entretien-bg)" />
+      <app-stat-card libelle="Taux d'acceptation" [valeur]="s.tauxAcceptation + ' %'" icone="verified"
+        couleur="var(--etat-acceptee-fg)" fond="var(--etat-acceptee-bg)"
+        detail="sur les candidatures traitées" />
+    </section>
+
+    <section class="grid">
+      <div class="panel surface">
+        <div class="panel-head">
+          <h2>Candidatures par état</h2>
+          <span class="muted">{{ s.nbCandidatures }} au total</span>
+        </div>
+        @if (configEtats(); as cfg) {
+          <app-chart [config]="cfg" [hauteur]="240" />
+        }
+        <ul class="legend">
+          @for (e of etats; track e) {
+            <li>
+              <app-etat-badge [etat]="e" />
+              <strong>{{ s.candidaturesParEtat[e] }}</strong>
+              <span class="muted">{{ pourcentage(s.candidaturesParEtat[e], s.nbCandidatures) }} %</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="panel surface">
+        <div class="panel-head">
+          <h2>Offres les plus demandées</h2>
+          <span class="muted">Top {{ s.offresPlusDemandees.length }}</span>
+        </div>
+        @if (s.offresPlusDemandees.length === 0) {
+          <app-page-state type="empty" icone="bar_chart" titre="Aucune candidature pour le moment" />
+        } @else {
+          @if (configPopulaires(); as cfg) {
+            <app-chart [config]="cfg" [hauteur]="240" />
+          }
+          <ol class="ranking">
+            @for (p of s.offresPlusDemandees; track p.offre.id; let i = $index) {
+              <li>
+                <span class="rank">{{ i + 1 }}</span>
+                <a [routerLink]="['/offres', p.offre.id]" class="rank-title">
+                  {{ p.offre.titre }}
+                  <small class="muted">{{ p.offre.entreprise?.nom }}</small>
+                </a>
+                <div class="bar" aria-hidden="true">
+                  <span [style.width.%]="(p.nbCandidatures / maxDemandes()) * 100"></span>
+                </div>
+                <strong>{{ p.nbCandidatures }}</strong>
+              </li>
+            }
+          </ol>
+        }
+      </div>
+
+      <div class="panel surface">
+        <div class="panel-head">
+          <h2>Répartition des offres par type</h2>
+        </div>
+        <ul class="types">
+          @for (t of types; track t) {
+            <li>
+              <div class="type-row">
+                <span>{{ t }}</span>
+                <strong>{{ s.offresParType[t] }}</strong>
+              </div>
+              <div class="bar" aria-hidden="true">
+                <span [style.width.%]="pourcentage(s.offresParType[t], s.nbOffres)"></span>
+              </div>
+            </li>
+          }
+        </ul>
+        <p class="muted small">{{ s.nbEntreprises }} entreprises partenaires</p>
+      </div>
+
+      <div class="panel surface">
+        <div class="panel-head">
+          <h2>Dernières candidatures</h2>
+          <a mat-button routerLink="/admin/candidatures">Tout voir</a>
+        </div>
+        <ul class="recent">
+          @for (c of s.dernieresCandidatures; track c.id) {
+            <li>
+              <div>
+                <strong>{{ c.user?.prenom }} {{ c.user?.nom }}</strong>
+                <span class="muted">{{ c.offre?.titre ?? 'Offre supprimée' }} · {{ c.dateCandidature | date: 'd MMM' }}</span>
+              </div>
+              <app-etat-badge [etat]="c.etat" />
+            </li>
+          } @empty {
+            <li class="muted">Aucune candidature.</li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+</div>

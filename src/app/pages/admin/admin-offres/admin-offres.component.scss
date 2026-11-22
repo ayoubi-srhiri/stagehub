@@ -1,0 +1,76 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search {
+  width: min(420px, 100%);
+}
+
+table {
+  min-width: 880px;
+}
+
+.offer-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  span {
+    font-size: 12.5px;
+  }
+}
+
+.title {
+  font-weight: 600;
+  color: var(--sh-text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--sh-primary);
+  }
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  background: var(--sh-primary-soft);
+  color: var(--sh-primary);
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.delete {
+  color: var(--etat-refusee-fg);
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--sh-muted);
+}

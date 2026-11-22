@@ -1,0 +1,176 @@
+<div class="container page">
+  <a mat-button routerLink="/admin/offres" class="back"><mat-icon>arrow_back</mat-icon> Retour à la gestion des offres</a>
+
+  <app-page-header
+    [titre]="modeEdition ? 'Modifier l’offre' : 'Nouvelle offre'"
+    [sousTitre]="modeEdition ? 'Mettez à jour les informations de l’offre.' : 'Publiez une nouvelle offre de stage.'"
+    [icone]="modeEdition ? 'edit_note' : 'post_add'"
+  />
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Chargement du formulaire…" />
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else {
+    <div class="layout">
+      <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate class="form">
+        <fieldset class="surface">
+          <legend>Informations générales</legend>
+
+          <mat-form-field class="full">
+            <mat-label>Titre de l'offre</mat-label>
+            <input matInput formControlName="titre" placeholder="Ex. Développeur Angular" maxlength="100" />
+            <mat-hint align="end">{{ form.controls.titre.value.length }} / 100</mat-hint>
+            @if (form.controls.titre.hasError('required')) {
+              <mat-error>Le titre est obligatoire.</mat-error>
+            } @else if (form.controls.titre.hasError('minlength')) {
+              <mat-error>5 caractères minimum.</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="row">
+            <mat-form-field>
+              <mat-label>Entreprise</mat-label>
+              <mat-select formControlName="entrepriseId" (selectionChange)="entrepriseChoisie($event.value)">
+                @for (e of entreprises(); track e.id) {
+                  <mat-option [value]="e.id">{{ e.nom }} — {{ e.secteur }}</mat-option>
+                }
+              </mat-select>
+              @if (form.controls.entrepriseId.hasError('required')) {
+                <mat-error>Choisissez une entreprise.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Ville</mat-label>
+              <mat-icon matPrefix>location_on</mat-icon>
+              <input matInput formControlName="ville" [matAutocomplete]="autoVille" />
+              <mat-autocomplete #autoVille="matAutocomplete">
+                @for (v of villesSuggerees(); track v) {
+                  <mat-option [value]="v">{{ v }}</mat-option>
+                }
+              </mat-autocomplete>
+              @if (form.controls.ville.hasError('required')) {
+                <mat-error>La ville est obligatoire.</mat-error>
+              } @else if (form.controls.ville.invalid) {
+                <mat-error>Ville invalide (2 à 50 caractères).</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="row">
+            <mat-form-field>
+              <mat-label>Type de stage</mat-label>
+              <mat-select formControlName="type">
+                @for (t of types; track t) {
+                  <mat-option [value]="t">{{ t }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Durée (mois)</mat-label>
+              <input matInput type="number" formControlName="duree" min="1" max="12" />
+              @if (form.controls.duree.hasError('required')) {
+                <mat-error>La durée est obligatoire.</mat-error>
+              } @else if (form.controls.duree.invalid) {
+                <mat-error>Nombre entier entre 1 et 12.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </fieldset>
+
+        <fieldset class="surface">
+          <legend>Contenu</legend>
+
+          <mat-form-field class="full">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="6" maxlength="2000"
+              placeholder="Missions, environnement technique, profil recherché…"></textarea>
+            <mat-hint align="end">{{ form.controls.description.value.length }} / 2000</mat-hint>
+            @if (form.controls.description.hasError('required')) {
+              <mat-error>La description est obligatoire.</mat-error>
+            } @else if (form.controls.description.hasError('texteMinimum')) {
+              <mat-error>30 caractères minimum.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field class="full">
+            <mat-label>Compétences</mat-label>
+            <mat-chip-grid #grid formControlName="competences" aria-label="Compétences">
+              @for (c of form.controls.competences.value; track c) {
+                <mat-chip-row (removed)="retirerCompetence(c)">
+                  {{ c }}
+                  <button matChipRemove [attr.aria-label]="'Retirer ' + c"><mat-icon>cancel</mat-icon></button>
+                </mat-chip-row>
+              }
+              <input placeholder="Ajouter puis Entrée…" [matChipInputFor]="grid"
+                [matChipInputSeparatorKeyCodes]="separateurs" (matChipInputTokenEnd)="ajouterCompetence($event)" />
+            </mat-chip-grid>
+            <mat-hint>Appuyez sur Entrée ou virgule pour valider chaque compétence.</mat-hint>
+            @if (form.controls.competences.hasError('auMoins')) {
+              <mat-error>Ajoutez au moins une compétence.</mat-error>
+            }
+          </mat-form-field>
+        </fieldset>
+
+        <fieldset class="surface">
+          <legend>Dates et conditions</legend>
+
+          <div class="row">
+            <mat-form-field>
+              <mat-label>Date de publication</mat-label>
+              <input matInput type="date" formControlName="datePublication" />
+              @if (form.controls.datePublication.hasError('required')) {
+                <mat-error>Date obligatoire.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Date limite de candidature</mat-label>
+              <input matInput type="date" formControlName="dateLimite" />
+              @if (form.controls.dateLimite.hasError('required')) {
+                <mat-error>Date obligatoire.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+          @if (form.hasError('dateApres') && (form.controls.dateLimite.touched || form.controls.datePublication.touched)) {
+            <p class="group-error" role="alert">
+              <mat-icon>error</mat-icon> La date limite doit être postérieure à la date de publication.
+            </p>
+          }
+
+          <div class="row">
+            <mat-form-field>
+              <mat-label>Gratification mensuelle (optionnelle)</mat-label>
+              <input matInput type="number" formControlName="remuneration" min="0" />
+              <span matTextSuffix>MAD</span>
+              @if (form.controls.remuneration.invalid) {
+                <mat-error>Montant entre 0 et 50 000.</mat-error>
+              }
+            </mat-form-field>
+            <div class="toggle">
+              <mat-slide-toggle formControlName="teletravail">Télétravail partiel possible</mat-slide-toggle>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <a mat-button routerLink="/admin/offres">Annuler</a>
+          <button mat-flat-button type="submit" [disabled]="enregistrement()">
+            @if (enregistrement()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              {{ modeEdition ? 'Enregistrer les modifications' : 'Publier l’offre' }}
+            }
+          </button>
+        </div>
+      </form>
+
+      <aside class="preview">
+        <p class="preview-title"><mat-icon>visibility</mat-icon> Aperçu en direct</p>
+        <app-offre-card [offre]="apercu()" />
+      </aside>
+    </div>
+  }
+</div>
