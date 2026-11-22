@@ -1,0 +1,111 @@
+<div class="container page narrow">
+  <a mat-button [routerLink]="['/offres', offreId]" class="back">
+    <mat-icon>arrow_back</mat-icon> Retour à l'offre
+  </a>
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Préparation du formulaire…" />
+  } @else if (introuvable()) {
+    <app-page-state type="empty" icone="work_off" titre="Offre introuvable" message="Cette offre n'existe pas ou a été supprimée.">
+      <a mat-flat-button routerLink="/offres">Voir les offres</a>
+    </app-page-state>
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else if (offre(); as o) {
+    <div class="offer surface">
+      <app-entreprise-logo [entreprise]="o.entreprise" [taille]="56" />
+      <div class="offer-text">
+        <span class="muted">Vous postulez à</span>
+        <h1>{{ o.titre }}</h1>
+        <span class="muted">{{ o.entreprise?.nom }} · {{ o.ville }} · {{ o.type }} · {{ o.duree }} mois</span>
+      </div>
+      <span class="pill" [class.pill-expired]="expiree()" [class.pill-ok]="!expiree()">
+        {{ o.dateLimite | joursRestants }}
+      </span>
+    </div>
+
+    @if (existante(); as c) {
+      <app-page-state
+        type="empty"
+        icone="task_alt"
+        titre="Vous avez déjà postulé à cette offre"
+        [message]="'Candidature envoyée le ' + (c.dateCandidature | date: 'longDate') + '. Il est impossible de postuler deux fois à la même offre.'"
+      >
+        <app-etat-badge [etat]="c.etat" />
+        <a mat-flat-button routerLink="/mes-candidatures">Voir mes candidatures</a>
+      </app-page-state>
+    } @else if (expiree()) {
+      <app-page-state
+        type="empty"
+        icone="event_busy"
+        titre="Les candidatures sont closes"
+        message="La date limite de cette offre est dépassée."
+      >
+        <a mat-flat-button routerLink="/offres">Voir les offres ouvertes</a>
+      </app-page-state>
+    } @else {
+      <form class="form surface" [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+        <div class="candidate">
+          <mat-icon>person</mat-icon>
+          <div>
+            <strong>{{ user()?.prenom }} {{ user()?.nom }}</strong>
+            <span class="muted">{{ user()?.email }}@if (user()?.filiere) { · {{ user()?.filiere }}}</span>
+          </div>
+        </div>
+
+        <mat-form-field class="lettre">
+          <mat-label>Lettre de motivation</mat-label>
+          <textarea
+            matInput
+            formControlName="lettreMotivation"
+            rows="10"
+            [maxlength]="max"
+            placeholder="Présentez votre parcours, vos compétences et ce qui vous motive dans cette offre…"
+          ></textarea>
+          <mat-hint>{{ nbCaracteres() }} / {{ min }} caractères minimum</mat-hint>
+          <mat-hint align="end">{{ form.controls.lettreMotivation.value.length }} / {{ max }}</mat-hint>
+          @if (form.controls.lettreMotivation.hasError('required')) {
+            <mat-error>La lettre de motivation est obligatoire.</mat-error>
+          } @else if (form.controls.lettreMotivation.hasError('texteMinimum')) {
+            <mat-error>
+              Encore {{ min - nbCaracteres() }} caractère(s) — {{ min }} minimum.
+            </mat-error>
+          } @else if (form.controls.lettreMotivation.hasError('maxlength')) {
+            <mat-error>{{ max }} caractères maximum.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="progress" [class.ok]="nbCaracteres() >= min">
+          <mat-progress-bar mode="determinate" [value]="progression()" aria-label="Longueur minimale de la lettre" />
+          <span>
+            @if (nbCaracteres() >= min) {
+              <mat-icon>check_circle</mat-icon> Longueur minimale atteinte
+            } @else {
+              Longueur minimale : {{ min }} caractères
+            }
+          </span>
+        </div>
+
+        <div class="conditions" [class.invalid]="form.controls.accepteConditions.invalid && form.controls.accepteConditions.touched">
+          <mat-checkbox formControlName="accepteConditions">
+            J'accepte les conditions d'utilisation et je certifie l'exactitude des informations transmises.
+          </mat-checkbox>
+          @if (form.controls.accepteConditions.invalid && form.controls.accepteConditions.touched) {
+            <p class="error" role="alert">Vous devez accepter les conditions pour postuler.</p>
+          }
+        </div>
+
+        <div class="actions">
+          <a mat-button [routerLink]="['/offres', o.id]">Annuler</a>
+          <button mat-flat-button type="submit" [disabled]="envoi()">
+            @if (envoi()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              Envoyer ma candidature
+            }
+          </button>
+        </div>
+      </form>
+    }
+  }
+</div>

@@ -1,0 +1,90 @@
+<div class="container page">
+  <app-page-header
+    titre="Mes candidatures"
+    sousTitre="Suivez l'avancement de chacune de vos candidatures."
+    icone="assignment"
+  >
+    <a mat-flat-button routerLink="/offres"><mat-icon>add</mat-icon> Postuler à une offre</a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-page-state type="loading" titre="Chargement de vos candidatures…" />
+  } @else if (erreur()) {
+    <app-page-state type="error" [message]="erreur()!" (retry)="charger()" />
+  } @else if (candidatures().length === 0) {
+    <app-page-state
+      type="empty"
+      icone="inbox"
+      titre="Vous n'avez encore déposé aucune candidature"
+      message="Parcourez les offres et postulez en quelques clics."
+    >
+      <a mat-flat-button routerLink="/offres">Découvrir les offres</a>
+    </app-page-state>
+  } @else {
+    <div class="stats" role="group" aria-label="Filtrer par état">
+      @for (e of etats; track e) {
+        <button
+          type="button"
+          [class]="classeEtat(e)"
+          [class.selected]="filtre() === e"
+          [attr.aria-pressed]="filtre() === e"
+          (click)="basculerFiltre(e)"
+        >
+          <strong>{{ compteurs()[e] }}</strong>
+          <span>{{ e }}</span>
+        </button>
+      }
+    </div>
+
+    @if (filtre()) {
+      <p class="filter-info">
+        Filtre : <strong>{{ filtre() }}</strong>
+        <button mat-button (click)="filtre.set(null)">Tout afficher ({{ candidatures().length }})</button>
+      </p>
+    }
+
+    @if (affichees().length === 0) {
+      <app-page-state type="empty" icone="filter_alt_off" titre="Aucune candidature dans cet état" />
+    }
+
+    <ul class="list">
+      @for (c of affichees(); track c.id) {
+        <li class="item surface">
+          <div class="row">
+            <app-entreprise-logo [entreprise]="c.offre?.entreprise" [taille]="52" />
+            <div class="info">
+              @if (c.offre; as o) {
+                <a class="title" [routerLink]="['/offres', o.id]">{{ o.titre }}</a>
+                <span class="muted">{{ o.entreprise?.nom }} · {{ o.ville }} · {{ o.type }}</span>
+              } @else {
+                <span class="title">Offre supprimée</span>
+              }
+              <span class="date"><mat-icon>calendar_today</mat-icon> Envoyée le {{ c.dateCandidature | date: 'longDate' }}</span>
+            </div>
+            <app-etat-badge [etat]="c.etat" />
+          </div>
+
+          <ol class="timeline" aria-label="Progression de la candidature">
+            @for (step of etapes(c.etat); track step.libelle) {
+              <li [class]="step.statut">
+                <span class="dot">
+                  @switch (step.statut) {
+                    @case ('fait') { <mat-icon>check</mat-icon> }
+                    @case ('refuse') { <mat-icon>close</mat-icon> }
+                    @case ('courant') { <mat-icon>more_horiz</mat-icon> }
+                  }
+                </span>
+                <span class="label">{{ step.libelle }}</span>
+              </li>
+            }
+          </ol>
+
+          <details>
+            <summary>Voir ma lettre de motivation</summary>
+            <p>{{ c.lettreMotivation }}</p>
+          </details>
+        </li>
+      }
+    </ul>
+  }
+</div>
