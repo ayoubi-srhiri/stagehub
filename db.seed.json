@@ -1,0 +1,437 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nom": "Alaoui",
+      "prenom": "Sara",
+      "email": "sara@esin.ma",
+      "motDePasse": "1234",
+      "role": "ETUDIANT",
+      "filiere": "Génie Logiciel — 5ᵉ année"
+    },
+    {
+      "id": 2,
+      "nom": "Admin",
+      "prenom": "École",
+      "email": "admin@esin.ma",
+      "motDePasse": "admin",
+      "role": "ADMIN"
+    },
+    {
+      "id": 3,
+      "nom": "Benali",
+      "prenom": "Youssef",
+      "email": "youssef@esin.ma",
+      "motDePasse": "1234",
+      "role": "ETUDIANT",
+      "filiere": "Génie Logiciel — 5ᵉ année"
+    },
+    {
+      "id": 4,
+      "nom": "Tazi",
+      "prenom": "Imane",
+      "email": "imane@esin.ma",
+      "motDePasse": "1234",
+      "role": "ETUDIANT",
+      "filiere": "Génie Logiciel — 4ᵉ année"
+    }
+  ],
+  "entreprises": [
+    {
+      "id": 1,
+      "nom": "TechNova",
+      "ville": "Casablanca",
+      "secteur": "Logiciel",
+      "logoUrl": "logos/technova.svg",
+      "description": "Éditeur de logiciels SaaS pour la gestion d'entreprise, TechNova accompagne plus de 300 PME au Maroc et en Afrique de l'Ouest.",
+      "siteWeb": "https://technova.example.com",
+      "taille": "250 collaborateurs"
+    },
+    {
+      "id": 2,
+      "nom": "Atlas Data",
+      "ville": "Rabat",
+      "secteur": "Data & IA",
+      "logoUrl": "logos/atlas-data.svg",
+      "description": "Cabinet spécialisé en data engineering et intelligence artificielle appliquée à l'administration et à la santé.",
+      "siteWeb": "https://atlasdata.example.com",
+      "taille": "80 collaborateurs"
+    },
+    {
+      "id": 3,
+      "nom": "MarocPay",
+      "ville": "Casablanca",
+      "secteur": "FinTech",
+      "logoUrl": "logos/marocpay.svg",
+      "description": "Solution de paiement mobile et de portefeuille électronique utilisée par plus de 2 millions de clients.",
+      "siteWeb": "https://marocpay.example.com",
+      "taille": "400 collaborateurs"
+    },
+    {
+      "id": 4,
+      "nom": "CloudAtlas",
+      "ville": "Tanger",
+      "secteur": "Cloud & DevOps",
+      "logoUrl": "logos/cloudatlas.svg",
+      "description": "Hébergeur cloud souverain proposant des services d'infrastructure, de conteneurs managés et de CI/CD.",
+      "siteWeb": "https://cloudatlas.example.com",
+      "taille": "120 collaborateurs"
+    },
+    {
+      "id": 5,
+      "nom": "GreenGrid Energy",
+      "ville": "Marrakech",
+      "secteur": "Énergie",
+      "logoUrl": "logos/greengrid.svg",
+      "description": "Start-up qui développe des plateformes de pilotage intelligent pour les centrales solaires et les réseaux électriques.",
+      "siteWeb": "https://greengrid.example.com",
+      "taille": "60 collaborateurs"
+    },
+    {
+      "id": 6,
+      "nom": "SecuNet",
+      "ville": "Rabat",
+      "secteur": "Cybersécurité",
+      "logoUrl": "logos/secunet.svg",
+      "description": "Entreprise de conseil et d'audit en sécurité des systèmes d'information, certifiée PASSI.",
+      "siteWeb": "https://secunet.example.com",
+      "taille": "90 collaborateurs"
+    }
+  ],
+  "offres": [
+    {
+      "id": 1,
+      "titre": "Développeur Angular",
+      "description": "Au sein de l'équipe produit, vous participerez à la refonte du front-end de notre ERP en Angular 20 : création de composants standalone réutilisables, gestion d'état avec les signals, tests unitaires et intégration continue.",
+      "entrepriseId": 1,
+      "ville": "Casablanca",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Angular", "TypeScript", "RxJS", "Angular Material"],
+      "datePublication": "2026-11-01",
+      "dateLimite": "2026-12-31",
+      "remuneration": 4000,
+      "teletravail": true
+    },
+    {
+      "id": 2,
+      "titre": "Développeur Full-Stack Spring Boot / Angular",
+      "description": "Conception et développement de nouveaux modules de facturation : API REST Spring Boot, front-end Angular, base PostgreSQL. Vous travaillerez en Scrum avec des sprints de deux semaines.",
+      "entrepriseId": 1,
+      "ville": "Casablanca",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Java", "Spring Boot", "Angular", "PostgreSQL"],
+      "datePublication": "2026-10-20",
+      "dateLimite": "2026-12-15",
+      "remuneration": 4500,
+      "teletravail": false
+    },
+    {
+      "id": 3,
+      "titre": "Stage d'été — Testeur QA",
+      "description": "Rédaction et automatisation de scénarios de tests fonctionnels avec Cypress, participation aux campagnes de recette et au suivi des anomalies dans Jira.",
+      "entrepriseId": 1,
+      "ville": "Casablanca",
+      "type": "Été",
+      "duree": 2,
+      "competences": ["Cypress", "Tests", "Jira"],
+      "datePublication": "2026-11-15",
+      "dateLimite": "2027-03-31",
+      "remuneration": 2000,
+      "teletravail": false
+    },
+    {
+      "id": 4,
+      "titre": "Data Engineer",
+      "description": "Mise en place de pipelines d'ingestion et de transformation de données de santé publique : Airflow, Spark et entrepôt de données. Vous contribuerez aussi à la qualité et à la gouvernance des données.",
+      "entrepriseId": 2,
+      "ville": "Rabat",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Python", "Spark", "Airflow", "SQL"],
+      "datePublication": "2026-11-05",
+      "dateLimite": "2027-01-15",
+      "remuneration": 5000,
+      "teletravail": true
+    },
+    {
+      "id": 5,
+      "titre": "Ingénieur Machine Learning",
+      "description": "Entraînement et déploiement de modèles de classification de documents administratifs (NLP). Vous serez responsable du cycle complet : données, entraînement, évaluation et mise en production via une API.",
+      "entrepriseId": 2,
+      "ville": "Rabat",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Python", "PyTorch", "NLP", "FastAPI"],
+      "datePublication": "2026-11-12",
+      "dateLimite": "2027-01-31",
+      "remuneration": 5500,
+      "teletravail": true
+    },
+    {
+      "id": 6,
+      "titre": "Alternant Data Analyst",
+      "description": "En alternance sur 12 mois, vous construirez des tableaux de bord Power BI et automatiserez des rapports pour nos clients du secteur public.",
+      "entrepriseId": 2,
+      "ville": "Rabat",
+      "type": "Alternance",
+      "duree": 12,
+      "competences": ["Power BI", "SQL", "Excel", "Python"],
+      "datePublication": "2026-10-28",
+      "dateLimite": "2026-12-20",
+      "remuneration": 3500,
+      "teletravail": false
+    },
+    {
+      "id": 7,
+      "titre": "Développeur Mobile Flutter",
+      "description": "Développement de nouvelles fonctionnalités de l'application MarocPay (transferts, paiements marchands) sur Android et iOS avec Flutter, en lien étroit avec les équipes design et back-end.",
+      "entrepriseId": 3,
+      "ville": "Casablanca",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Flutter", "Dart", "REST", "Firebase"],
+      "datePublication": "2026-11-18",
+      "dateLimite": "2027-02-15",
+      "remuneration": 5000,
+      "teletravail": false
+    },
+    {
+      "id": 8,
+      "titre": "Développeur Back-end Node.js",
+      "description": "Conception de microservices de paiement en Node.js et NestJS, avec une attention particulière à la performance, à la sécurité et à la traçabilité des transactions.",
+      "entrepriseId": 3,
+      "ville": "Casablanca",
+      "type": "Alternance",
+      "duree": 12,
+      "competences": ["Node.js", "NestJS", "MongoDB", "Docker"],
+      "datePublication": "2026-10-10",
+      "dateLimite": "2026-11-20",
+      "remuneration": 4000,
+      "teletravail": true
+    },
+    {
+      "id": 9,
+      "titre": "Stage d'été — Support applicatif",
+      "description": "Analyse des incidents remontés par les clients, rédaction de la base de connaissances et participation à l'amélioration des outils internes de support.",
+      "entrepriseId": 3,
+      "ville": "Fès",
+      "type": "Été",
+      "duree": 2,
+      "competences": ["SQL", "Communication", "Linux"],
+      "datePublication": "2026-11-20",
+      "dateLimite": "2027-04-30",
+      "remuneration": 1800,
+      "teletravail": false
+    },
+    {
+      "id": 10,
+      "titre": "Ingénieur DevOps",
+      "description": "Industrialisation des déploiements : pipelines GitLab CI, infrastructure as code avec Terraform, supervision Prometheus/Grafana et orchestration Kubernetes.",
+      "entrepriseId": 4,
+      "ville": "Tanger",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Docker", "Kubernetes", "Terraform", "GitLab CI"],
+      "datePublication": "2026-11-08",
+      "dateLimite": "2027-01-10",
+      "remuneration": 5000,
+      "teletravail": true
+    },
+    {
+      "id": 11,
+      "titre": "Administrateur Systèmes Linux",
+      "description": "Participation à l'exploitation de notre plateforme cloud : automatisation avec Ansible, gestion des sauvegardes et durcissement des serveurs.",
+      "entrepriseId": 4,
+      "ville": "Tanger",
+      "type": "Alternance",
+      "duree": 12,
+      "competences": ["Linux", "Ansible", "Bash", "Réseaux"],
+      "datePublication": "2026-10-25",
+      "dateLimite": "2026-12-28",
+      "remuneration": 3500,
+      "teletravail": false
+    },
+    {
+      "id": 12,
+      "titre": "Développeur React — Plateforme Énergie",
+      "description": "Développement de la console web de supervision des centrales solaires : visualisation temps réel, cartes interactives et graphiques de production.",
+      "entrepriseId": 5,
+      "ville": "Marrakech",
+      "type": "PFE",
+      "duree": 5,
+      "competences": ["React", "TypeScript", "D3.js", "WebSocket"],
+      "datePublication": "2026-11-10",
+      "dateLimite": "2027-01-20",
+      "remuneration": 4500,
+      "teletravail": true
+    },
+    {
+      "id": 13,
+      "titre": "Stage d'été — IoT et capteurs",
+      "description": "Prototypage d'une passerelle IoT pour la remontée des mesures de capteurs (MQTT), et création d'un tableau de bord de suivi.",
+      "entrepriseId": 5,
+      "ville": "Marrakech",
+      "type": "Été",
+      "duree": 2,
+      "competences": ["IoT", "MQTT", "Python", "Raspberry Pi"],
+      "datePublication": "2026-11-21",
+      "dateLimite": "2027-04-15",
+      "remuneration": 2000,
+      "teletravail": false
+    },
+    {
+      "id": 14,
+      "titre": "Pentesteur junior",
+      "description": "Participation aux missions de tests d'intrusion d'applications web et mobiles, rédaction des rapports d'audit et des recommandations de remédiation.",
+      "entrepriseId": 6,
+      "ville": "Rabat",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["Sécurité web", "OWASP", "Burp Suite", "Linux"],
+      "datePublication": "2026-11-03",
+      "dateLimite": "2027-01-05",
+      "remuneration": 4500,
+      "teletravail": false
+    },
+    {
+      "id": 15,
+      "titre": "Analyste SOC",
+      "description": "Surveillance des événements de sécurité, analyse des alertes dans un SIEM et contribution à l'amélioration des règles de détection.",
+      "entrepriseId": 6,
+      "ville": "Rabat",
+      "type": "Alternance",
+      "duree": 12,
+      "competences": ["SIEM", "Splunk", "Réseaux", "Analyse"],
+      "datePublication": "2026-10-15",
+      "dateLimite": "2026-11-15",
+      "remuneration": 3800,
+      "teletravail": false
+    },
+    {
+      "id": 16,
+      "titre": "Développeur .NET",
+      "description": "Évolution d'une application de gestion de la relation client en ASP.NET Core et Angular, avec mise en place de tests automatisés.",
+      "entrepriseId": 1,
+      "ville": "Fès",
+      "type": "PFE",
+      "duree": 4,
+      "competences": ["C#", "ASP.NET Core", "Angular", "SQL Server"],
+      "datePublication": "2026-11-14",
+      "dateLimite": "2027-02-01",
+      "remuneration": 4000,
+      "teletravail": true
+    },
+    {
+      "id": 17,
+      "titre": "Stage d'été — Analyse de données",
+      "description": "Exploration et visualisation de jeux de données ouverts avec Python (pandas, matplotlib) et présentation des résultats à l'équipe.",
+      "entrepriseId": 2,
+      "ville": "Casablanca",
+      "type": "Été",
+      "duree": 2,
+      "competences": ["Python", "pandas", "Visualisation"],
+      "datePublication": "2026-11-17",
+      "dateLimite": "2027-03-15",
+      "remuneration": 1800,
+      "teletravail": true
+    },
+    {
+      "id": 18,
+      "titre": "Ingénieur Cloud AWS",
+      "description": "Conception d'architectures serverless sur AWS (Lambda, API Gateway, DynamoDB) pour nos clients et optimisation des coûts d'infrastructure.",
+      "entrepriseId": 4,
+      "ville": "Casablanca",
+      "type": "PFE",
+      "duree": 6,
+      "competences": ["AWS", "Serverless", "Python", "Terraform"],
+      "datePublication": "2026-11-19",
+      "dateLimite": "2027-02-28",
+      "remuneration": 5500,
+      "teletravail": true
+    }
+  ],
+  "candidatures": [
+    {
+      "id": 1,
+      "offreId": 1,
+      "userId": 1,
+      "lettreMotivation": "Passionnée par le développement front-end, j'ai réalisé plusieurs projets Angular durant ma formation à l'ESIN. Je souhaite rejoindre TechNova pour contribuer à la refonte de votre ERP et progresser sur les signals.",
+      "dateCandidature": "2026-11-03",
+      "etat": "Entretien"
+    },
+    {
+      "id": 2,
+      "offreId": 4,
+      "userId": 1,
+      "lettreMotivation": "Mon intérêt pour la donnée et mon expérience avec Python et SQL me poussent à postuler à ce stage de Data Engineer. Les enjeux de santé publique donnent un vrai sens à ce projet.",
+      "dateCandidature": "2026-11-07",
+      "etat": "Envoyée"
+    },
+    {
+      "id": 3,
+      "offreId": 15,
+      "userId": 1,
+      "lettreMotivation": "La cybersécurité est un domaine qui me passionne et j'ai suivi plusieurs modules sur la sécurité des réseaux. Je serais ravie d'intégrer votre SOC en alternance.",
+      "dateCandidature": "2026-10-20",
+      "etat": "Refusée"
+    },
+    {
+      "id": 4,
+      "offreId": 1,
+      "userId": 3,
+      "lettreMotivation": "Développeur front-end depuis deux ans en projets personnels, je maîtrise Angular et TypeScript. Votre offre correspond exactement au projet de fin d'études que je souhaite mener.",
+      "dateCandidature": "2026-11-04",
+      "etat": "Acceptée"
+    },
+    {
+      "id": 5,
+      "offreId": 10,
+      "userId": 3,
+      "lettreMotivation": "J'ai mis en place des pipelines CI/CD et des déploiements Docker lors de mes projets universitaires. Je souhaite approfondir Kubernetes et Terraform au sein de CloudAtlas.",
+      "dateCandidature": "2026-11-10",
+      "etat": "Entretien"
+    },
+    {
+      "id": 6,
+      "offreId": 7,
+      "userId": 3,
+      "lettreMotivation": "Le développement mobile avec Flutter est mon domaine de prédilection. J'ai publié une application sur le Play Store et j'aimerais contribuer à MarocPay.",
+      "dateCandidature": "2026-11-19",
+      "etat": "Envoyée"
+    },
+    {
+      "id": 7,
+      "offreId": 1,
+      "userId": 4,
+      "lettreMotivation": "Étudiante en 4ᵉ année, je recherche un stage où je pourrai mettre en pratique mes connaissances Angular. L'approche produit de TechNova m'intéresse particulièrement.",
+      "dateCandidature": "2026-11-06",
+      "etat": "Envoyée"
+    },
+    {
+      "id": 8,
+      "offreId": 5,
+      "userId": 4,
+      "lettreMotivation": "Le traitement automatique du langage me fascine. J'ai réalisé un projet de classification de textes en arabe et en français et je souhaite aller plus loin avec PyTorch.",
+      "dateCandidature": "2026-11-14",
+      "etat": "Entretien"
+    },
+    {
+      "id": 9,
+      "offreId": 4,
+      "userId": 4,
+      "lettreMotivation": "Je souhaite développer mes compétences en data engineering sur des volumes réels. Spark et Airflow font partie des technologies que j'ai commencé à étudier en autonomie.",
+      "dateCandidature": "2026-11-09",
+      "etat": "Refusée"
+    },
+    {
+      "id": 10,
+      "offreId": 14,
+      "userId": 3,
+      "lettreMotivation": "Titulaire de plusieurs certifications en ligne sur la sécurité web, je pratique régulièrement les CTF. Ce stage de pentest serait l'occasion idéale de professionnaliser cette passion.",
+      "dateCandidature": "2026-11-12",
+      "etat": "Envoyée"
+    }
+  ]
+}
