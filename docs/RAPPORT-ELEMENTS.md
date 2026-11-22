@@ -38,7 +38,7 @@ Les sections marquées **À COMPLÉTER** dépendent du binôme et ne doivent pas
 | Bonus pagination | ✅ | `MatPaginator` sur `/offres` |
 | Bonus mode sombre | ✅ | `ThemeService` |
 | Bonus tests (2 services + 1 composant) | ✅ | 4 services, 1 pipe, 2 composants — 38 tests |
-| Bonus Docker + Nginx | ⚠️ fichiers prêts, **image non construite** (Docker Desktop non démarré lors de la vérification) | `Dockerfile`, `docker-compose.yml` |
+| Bonus Docker + Nginx | ✅ image construite et testée (`docker compose up --build` : app sur :8080, API sur :3000, liste des offres et connexion admin vérifiées dans Chrome) | `Dockerfile`, `docker-compose.yml` |
 | Angular ≥ 18 standalone | ✅ | Angular 20.3 |
 | Material, responsive | ✅ | captures mobile/tablette |
 | json-server port 3000, URL dans environment | ✅ | `environment.ts`, `npm run api` |
