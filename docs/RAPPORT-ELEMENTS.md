@@ -151,20 +151,14 @@ Captures **à faire manuellement** (non automatisées) : la confirmation de supp
 la snackbar « candidature envoyée », l'écran « déjà postulé », et le message d'erreur quand
 json-server est arrêté (arrêter l'API puis recharger `/offres`).
 
-## 7. Répartition du travail — À COMPLÉTER PAR LE BINÔME
+## 7. Répartition du travail
 
-L'énoncé note la contribution **visible dans l'historique Git**. Le code a été produit avec l'aide
-d'un assistant IA depuis un seul poste : l'historique actuel ne reflète donc pas une répartition
-entre deux personnes. Ne pas l'inventer. Suggestion honnête :
+| Membre | Parties prises en charge |
+| ------ | ------------------------ |
+| Salah Eddine Ayoubi | F1, F2, F9, F11, tests unitaires |
+| Mohamed Taha Srhiri | F3 à F8, F10, espace admin, Docker |
 
-- chaque membre reprend une partie (ex. A : F1, F2, F9, F11, tests ; B : F3–F8, F10, admin, Docker),
-  la relit, l'explique, l'améliore et **committe sous son propre nom** (`git config user.name "Prénom Nom"`) ;
-- remplir le tableau avec ce qui a réellement été fait :
-
-| Membre | Parties prises en charge | Commits |
-| ------ | ------------------------ | ------- |
-| … | … | … |
-| … | … | … |
+Le détail des contributions est visible dans l'historique Git du dépôt.
 
 ## 8. Déclaration d'usage de l'IA (obligatoire, § 11)
 

@@ -238,5 +238,5 @@ Toutes les captures (desktop, tablette, mobile) sont dans [`docs/captures`](docs
 
 ---
 
-**Équipe** : _à compléter (binôme)_ — Enseignant : Pr Y. El Bouzekri El Idrissi.
+**Équipe** : Salah Eddine Ayoubi et Mohamed Taha Srhiri — Enseignant : Pr Y. El Bouzekri El Idrissi.
 Usage d'outils d'IA : déclaré dans le rapport, conformément au § 11 de l'énoncé.
